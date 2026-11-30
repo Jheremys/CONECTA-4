@@ -1,10 +1,7 @@
 #include "nodo.h"
 
 int main() {
-    cout << "=============================================================" << endl;
     cout << "      MODULO DE DATOS Y ESTRUCTURAS DINAMICAS (C++)          " << endl;
-    cout << "=============================================================" << endl;
-
     // 1. Lectura del CSV y construcción de la Lista Enlazada Dinámica
     NodoPartida* listaPartidas = cargarHistorial();
 
