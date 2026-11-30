@@ -1,5 +1,5 @@
 #include "nodo.h"
-
+#include "ranking.cpp"
 int main() {
     cout << "      MODULO DE DATOS Y ESTRUCTURAS DINAMICAS (C++)          " << endl;
     // 1. Lectura del CSV y construcción de la Lista Enlazada Dinámica
