@@ -75,7 +75,6 @@ struct NodoRanking {
     NodoRanking* siguiente;
 };
 
-// Prototipos de Funciones
 NodoPartida* cargarHistorial(string rutaEspecifica = "");
 void cargarPilaHistorial(NodoPartida* cabezaPartidas, PilaPartidas& pila);
 NodoRanking* buscarJugador(NodoRanking* cabeza, const string& nombre);
