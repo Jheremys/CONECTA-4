@@ -92,25 +92,25 @@ def verificar_empate(tablero):
             return False
     return True
 
-def guardar_resultado_csv(jugador1, jugador2, ganador, turnos_totales, ruta="historial.csv"):
-    """Anexa el resultado final al archivo compartido historial.csv"""
-    id_partida = 1
-    existe = os.path.exists(ruta)
+# def guardar_resultado_csv(jugador1, jugador2, ganador, turnos_totales, ruta="historial.csv"):
+#     """Anexa el resultado final al archivo compartido historial.csv"""
+#     id_partida = 1
+#     existe = os.path.exists(ruta)
     
-    # Obtener el último ID si el archivo ya existe
-    if existe:
-        with open(ruta, mode="r", encoding="utf-8") as f:
-            lineas = list(csv.reader(f))
-            if len(lineas) > 1:
-                try:
-                    id_partida = int(lineas[-1][0]) + 1
-                except ValueError:
-                    id_partida = len(lineas)
+#     # Obtener el último ID si el archivo ya existe
+#     if existe:
+#         with open(ruta, mode="r", encoding="utf-8") as f:
+#             lineas = list(csv.reader(f))
+#             if len(lineas) > 1:
+#                 try:
+#                     id_partida = int(lineas[-1][0]) + 1
+#                 except ValueError:
+#                     id_partida = len(lineas)
 
-    fecha_hoy = datetime.now().strftime("%Y-%m-%d")
+#     fecha_hoy = datetime.now().strftime("%Y-%m-%d")
     
-    with open(ruta, mode="a", newline="", encoding="utf-8") as f:
-        escritor = csv.writer(f)
-        if not existe or os.stat(ruta).st_size == 0:
-            escritor.writerow(["id_partida", "jugador1", "jugador2", "ganador", "turnos_totales", "fecha"])
-        escritor.writerow([id_partida, jugador1, jugador2, ganador, turnos_totales, fecha_hoy])
+#     with open(ruta, mode="a", newline="", encoding="utf-8") as f:
+#         escritor = csv.writer(f)
+#         if not existe or os.stat(ruta).st_size == 0:
+#             escritor.writerow(["id_partida", "jugador1", "jugador2", "ganador", "turnos_totales", "fecha"])
+#         escritor.writerow([id_partida, jugador1, jugador2, ganador, turnos_totales, fecha_hoy])
