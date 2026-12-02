@@ -1,0 +1,64 @@
+import sys
+import pygame
+from logica import crear_tablero, colocar_ficha, hay_ganador, tablero_lleno
+from interfaz import (
+    BOTON_REINICIAR,
+    crear_ventana,
+    dibujar_tablero,
+    obtener_columna_clic,
+)
+
+
+def ejecutar_juego():
+    pantalla, fuente, fuente_pequena = crear_ventana()
+
+    tablero = crear_tablero()
+    jugador = "X"
+    ganador = "."
+    empate = False
+
+    reloj = pygame.time.Clock()
+    ejecutando = True
+
+    while ejecutando:
+        for evento in pygame.event.get():
+            if evento.type == pygame.QUIT:
+                ejecutando = False
+
+            elif evento.type == pygame.MOUSEBUTTONDOWN and evento.button == 1:
+                if BOTON_REINICIAR.collidepoint(evento.pos):
+                    tablero = crear_tablero()
+                    jugador = "X"
+                    ganador = "."
+                    empate = False
+
+                elif ganador == "." and not empate:
+                    col = obtener_columna_clic(evento.pos)
+                    if col is not None:
+                        fila = colocar_ficha(tablero, col, jugador)
+                        if fila is not None:
+                            if hay_ganador(tablero, fila, col, jugador):
+                                ganador = jugador
+                            elif tablero_lleno(tablero):
+                                empate = True
+                            else:
+                                jugador = "O" if jugador == "X" else "X"
+
+        dibujar_tablero(
+            pantalla,
+            fuente,
+            fuente_pequena,
+            tablero,
+            jugador,
+            ganador,
+            empate,
+        )
+        pygame.display.update()
+        reloj.tick(60)
+
+    pygame.quit()
+    sys.exit()
+
+
+if __name__ == "__main__":
+    ejecutar_juego()
