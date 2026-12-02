@@ -35,10 +35,10 @@ def colocar_ficha(tablero, col, jugador, pila_movimientos):
 
     if f >= 0:
         tablero[f][col] = jugador
-        pila_movimientos.append((f, col, jugador))  # Apilar jugada
+        pila_movimientos.append((f, col, jugador))  
         return True, f
     
-    return False, -1  # Columna llena
+    return False, -1  
 
 def deshacer_jugada(tablero, pila_movimientos, cola_turnos):
     """
@@ -63,16 +63,15 @@ def verificar_victoria(tablero, fila, col, jugador):
     (Horizontal, Vertical, Diagonal Principal, Diagonal Secundaria)
     """
     direcciones = [
-        (0, 1),   # Horizontal
-        (1, 0),   # Vertical
-        (1, 1),   # Diagonal descendente
-        (1, -1)   # Diagonal ascendente
+        (0, 1),   
+        (1, 0),  
+        (1, 1),   
+        (1, -1)   
     ]
 
     for df, dc in direcciones:
         consecutivas = 1
         
-        # Sentido positivo y negativo del vector director
         for sentido in [1, -1]:
             f, c = fila + df * sentido, col + dc * sentido
             while 0 <= f < FILAS and 0 <= c < COLUMNAS and tablero[f][c] == jugador:
