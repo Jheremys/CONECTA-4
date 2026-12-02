@@ -1,24 +1,24 @@
-# 🎮 Proyecto Integrador: Conecta 4 (Python + C++)
+#  Proyecto Integrador: Conecta 4 (Python + C++)
 
 **Universidad Internacional del Ecuador (UIDE)**  
 **Carrera:** Ingeniería en Inteligencia Artificial (Primer Nivel)  
 **Periodo Académico:** Septiembre 2026 – Febrero 2027  
 
-## 👥 Integrantes del Equipo
+##  Integrantes del Equipo
 * **Jeremy Simbaña**
 * **Damián Lárraga**
 * **Samuel Tipanta**
 
 ---
 
-## 📌 Descripción del Proyecto
+##  Descripción del Proyecto
 Este sistema es una implementación del clásico juego de lógica **Conecta 4** en modo local para dos jugadores. El proyecto cuenta con una arquitectura desacoplada compuesta por dos módulos independientes:
 1. **Módulo de Juego (Python + Pygame):** Gestiona la interfaz gráfica (GUI), el tablero matricial de $6 \times 7$, la gravedad de las fichas y guarda los datos al finalizar cada partida.
 2. **Módulo de Ranking (C++):** Lee el archivo compartido `historial.csv`, carga las partidas en una **Lista Enlazada Dinámica** en memoria RAM y procesa las estadísticas de rendimiento de los jugadores.
 
 ---
 
-## 📂 Estructura del Repositorio
+##  Estructura del Repositorio
 
 ```text
 ProyectoJuego/
