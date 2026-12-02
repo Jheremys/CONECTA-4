@@ -10,10 +10,9 @@ from interfaz import inicializar_gui, dibujar_tablero, obtener_columna
 def main():
     pantalla, fuente, fuente_peq = inicializar_gui()
 
-    # Inicialización de estado y estructuras
     tablero = crear_tablero()
-    cola_turnos = inicializar_cola_turnos()  # Cola (Queue)
-    pila_movimientos = []                   # Pila (Stack)
+    cola_turnos = inicializar_cola_turnos()  
+    pila_movimientos = []                   
     
     estado_juego = "JUGANDO"
     turnos_totales = 0
@@ -33,7 +32,6 @@ def main():
             elif evento.type == pygame.MOUSEBUTTONDOWN:
                 x, y = evento.pos
 
-                # Botón REINICIAR
                 if 140 <= x <= 320 and 640 <= y <= 685:
                     tablero = crear_tablero()
                     cola_turnos = inicializar_cola_turnos()
@@ -43,7 +41,6 @@ def main():
                     registrado = False
                     mensaje_extra = ""
 
-                # Botón DESHACER (Pila)
                 elif 380 <= x <= 560 and 640 <= y <= 685:
                     if estado_juego == "JUGANDO":
                         exito_undo = deshacer_jugada(tablero, pila_movimientos, cola_turnos)
@@ -52,7 +49,6 @@ def main():
                         else:
                             mensaje_extra = ""
 
-                # Clic en la rejilla del juego
                 elif estado_juego == "JUGANDO":
                     col = obtener_columna(x)
                     if col != -1:
@@ -61,7 +57,6 @@ def main():
                             turnos_totales += 1
                             mensaje_extra = ""
                             
-                            # Verificar condición de victoria o empate
                             if verificar_victoria(tablero, fila, col, jugador_actual):
                                 estado_juego = f"GANADOR_{jugador_actual}"
                             elif verificar_empate(tablero):
@@ -69,7 +64,6 @@ def main():
                             else:
                                 alternar_turno(cola_turnos)
 
-        # Registro automático al finalizar la partida
         if estado_juego != "JUGANDO" and not registrado:
             ganador_nombre = f"Jugador {jugador_actual}" if "GANADOR" in estado_juego else "Empate"
             guardar_resultado_csv("Jugador 1", "Jugador 2", ganador_nombre, turnos_totales)
