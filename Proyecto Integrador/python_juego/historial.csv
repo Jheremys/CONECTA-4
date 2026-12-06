@@ -1,0 +1,28 @@
+id_partida,jugador1,jugador2,ganador,turnos_totales,fecha
+1,Jeremy,Damian,Jeremy,14,2026-11-20
+2,Samuel,Jeremy,Samuel,18,2026-11-213
+3,Jeremy,Samuel,Jeremy,17,2026-12-01
+4,Jeremy,Samuel,Jeremy,11,2026-12-01
+5,Jeremy,Samuel,Samuel,22,2026-12-01
+6,Jeremy,Samuel,Jeremy,25,2026-12-01
+7,Jeremy,Samuel,Samuel,20,2026-12-01
+8,Jeremy,Samuel,Jeremy,7,2026-12-02
+9,jeremy,fabian,jeremy,7,2026-12-02
+10,t,yu,yu,24,2026-12-02
+11,Jugador 1,Jugador 2,Jugador 1,11,2026-12-03
+12,damian,alejandro,damian,13,2026-12-03
+13,Damian,alejandro,Damian,19,2026-12-03
+14,Jugador 1,Jugador 2,Jugador 2,32,2026-12-03
+15,Jugador 1,Jugador 2,Jugador 2,28,2026-12-03
+16,Damian,Alejandro,Damian,23,2026-12-05
+17,Jugador 1,Jugador 2,Empate,42,2026-12-05
+18,JUGADOR 1,JUGADOR 2,JUGADOR 1,13,2026-12-05
+19,Jeremy,Damiam,Jeremy,11,2026-12-05
+20,Jeremy,Samuel,Samuel,22,2026-12-05
+21,Jeremy,Samuel,Samuel,12,2026-12-05
+22,Jeremy,Samuel,Jeremy,17,2026-12-05
+23,Jeremy,Samuel,Jeremy,19,2026-12-05
+24,JUGADOR 1,JUGADOR 2,JUGADOR 2,8,2026-12-05
+25,Jeremy,Samuel,Samuel,12,2026-12-06
+26,Jeremy,Samuel,Jeremy,17,2026-12-06
+27,JEREMY,SAMUEL,JEREMY,11,2026-12-06
