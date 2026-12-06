@@ -33,3 +33,7 @@ ProyectoJuego/
 │   └── nodo.h           # Declaración de estructuras (NodoPartida, NodoRanking)
 ├── LICENSE              # Licencia Open Source (MIT)
 └── README.md            # Documentación general del proyecto
+
+### 🎨 Créditos de Recursos Visuales y Tipografía
+- **Tipografía Retro Pixel Art (04FONT):** Diseñada por **Yuji Oshimoto** (http://www.04.jp.org/).
+  - **Licencia:** Freeware (Uso gratuito no comercial). Se incluye la atribución correspondiente respetando los derechos de autor del creador.
