@@ -1,15 +1,14 @@
 #include "nodo.h"
 
-// 1. Carga las partidas buscando automáticamente la ubicación del archivo CSV
 NodoPartida* cargarHistorial(string rutaEspecifica, string* rutaUsada) {
     vector<string> rutasPosibles;
 
     if (!rutaEspecifica.empty()) {
         rutasPosibles.push_back(rutaEspecifica);
     }
-    rutasPosibles.push_back("../python_juego/historial.csv"); // Ejecución dentro de cpp_datos/
-    rutasPosibles.push_back("python_juego/historial.csv");    // Ejecución desde la raíz del proyecto
-    rutasPosibles.push_back("historial.csv");                 // Mismo directorio
+    rutasPosibles.push_back("../python_juego/historial.csv");
+    rutasPosibles.push_back("python_juego/historial.csv");
+    rutasPosibles.push_back("historial.csv");
 
     ifstream archivo;
     string rutaEncontrada = "";
@@ -28,15 +27,14 @@ NodoPartida* cargarHistorial(string rutaEspecifica, string* rutaUsada) {
     }
 
     cout << "[OK] Historial cargado desde: " << rutaEncontrada << endl;
-    if (rutaUsada != nullptr) *rutaUsada = rutaEncontrada; // main usa esta ruta para guardar ranking.csv al lado
+    if (rutaUsada != nullptr) *rutaUsada = rutaEncontrada;
 
     string linea;
-    getline(archivo, linea); // Omitir cabecera del CSV
+    getline(archivo, linea);
 
     NodoPartida* cabeza = nullptr;
 
     while (getline(archivo, linea)) {
-        // Python (csv) puede guardar con \r\n: se quita el \r para que no quede pegado al ultimo campo
         if (!linea.empty() && linea.back() == '\r') linea.pop_back();
         if (linea.empty()) continue;
 
@@ -51,12 +49,11 @@ NodoPartida* cargarHistorial(string rutaEspecifica, string* rutaUsada) {
             getline(ss, p.ganador, ',');
             getline(ss, temp, ','); p.turnos_totales = stoi(temp);
             getline(ss, p.fecha, ',');
-            if (ss.fail()) continue; // faltan campos en la linea: se salta
+            if (ss.fail()) continue;
         } catch (...) {
-            continue; // linea danada o incompleta: se salta en vez de cerrar el programa
+            continue;
         }
 
-        // Inserción en Lista Enlazada Dinámica en memoria Heap
         NodoPartida* nuevo = new NodoPartida;
         nuevo->datos = p;
         nuevo->siguiente = cabeza;
@@ -67,7 +64,6 @@ NodoPartida* cargarHistorial(string rutaEspecifica, string* rutaUsada) {
     return cabeza;
 }
 
-// 2. Apila las partidas en la Pila Dinámica (LIFO) para cumplir el requisito explícito
 void cargarPilaHistorial(NodoPartida* cabezaPartidas, PilaPartidas& pila) {
     NodoPartida* aux = cabezaPartidas;
     while (aux != nullptr) {
@@ -76,7 +72,6 @@ void cargarPilaHistorial(NodoPartida* cabezaPartidas, PilaPartidas& pila) {
     }
 }
 
-// 3. Busca si un jugador ya está registrado en la lista del ranking
 NodoRanking* buscarJugador(NodoRanking* cabeza, const string& nombre) {
     NodoRanking* aux = cabeza;
     while (aux != nullptr) {
@@ -86,7 +81,6 @@ NodoRanking* buscarJugador(NodoRanking* cabeza, const string& nombre) {
     return nullptr;
 }
 
-// 4. Consolida las métricas del historial en la lista enlazada NodoRanking
 NodoRanking* generarRanking(NodoPartida* cabezaPartidas) {
     NodoRanking* cabezaRanking = nullptr;
     NodoPartida* p = cabezaPartidas;
@@ -120,7 +114,6 @@ NodoRanking* generarRanking(NodoPartida* cabezaPartidas) {
         p = p->siguiente;
     }
 
-    // Calcular el promedio de turnos requeridos por partida
     NodoRanking* r = cabezaRanking;
     while (r != nullptr) {
         if (r->partidas_jugadas > 0) {
@@ -132,7 +125,6 @@ NodoRanking* generarRanking(NodoPartida* cabezaPartidas) {
     return cabezaRanking;
 }
 
-// 5. Algoritmo de Ordenamiento por Inserción (Insertion Sort) sobre punteros enlazados
 void ordenarRanking(NodoRanking*& cabeza) {
     if (cabeza == nullptr || cabeza->siguiente == nullptr) return;
 
@@ -142,7 +134,6 @@ void ordenarRanking(NodoRanking*& cabeza) {
     while (actual != nullptr) {
         NodoRanking* siguiente = actual->siguiente;
 
-        // Criterio 1: Mayor victorias | Criterio 2: Menor promedio de turnos (desempate)
         if (ordenada == nullptr ||
             actual->victorias > ordenada->victorias ||
             (actual->victorias == ordenada->victorias && actual->promedio_turnos < ordenada->promedio_turnos)) {
@@ -163,7 +154,6 @@ void ordenarRanking(NodoRanking*& cabeza) {
     cabeza = ordenada;
 }
 
-// 6. Muestra por consola el comportamiento de la Pila Dinámica (LIFO)
 void mostrarPilaReciente(PilaPartidas& pila) {
     cout << "\n=============================================================\n";
     cout << "        HISTORIAL RECIENTE (Demostracion de Pila LIFO)      \n";
@@ -180,13 +170,11 @@ void mostrarPilaReciente(PilaPartidas& pila) {
              << " | Fecha: " << p.fecha << endl;
         copia.push(p);
     }
-    // Restaurar elementos a la pila original
     while (copia.pop(p)) {
         pila.push(p);
     }
 }
 
-// 7. Muestra la Tabla de Ranking Ordenada
 void mostrarRanking(NodoRanking* cabeza) {
     cout << "\n=============================================================\n";
     cout << "             TABLA DE POSICIONES Y RANKING (C++)             \n";
@@ -211,7 +199,6 @@ void mostrarRanking(NodoRanking* cabeza) {
     cout << "=============================================================\n\n";
 }
 
-// 8. Liberación explícita de la memoria Heap
 void liberarPartidas(NodoPartida*& cabeza) {
     while (cabeza != nullptr) {
         NodoPartida* temp = cabeza;
@@ -228,14 +215,12 @@ void liberarRanking(NodoRanking*& cabeza) {
     }
 }
 
-// 9. Ruta de ranking.csv: la MISMA carpeta donde se encontro historial.csv
 string rutaRankingJuntoA(const string& rutaHistorial) {
     size_t pos = rutaHistorial.find_last_of("/\\");
     if (pos == string::npos) return "ranking.csv";
     return rutaHistorial.substr(0, pos + 1) + "ranking.csv";
 }
 
-// 10. Escribe la lista de ranking (ya ordenada) en ranking.csv para que Python la lea
 bool escribirRanking(NodoRanking* cabeza, const string& rutaRanking) {
     ofstream archivo(rutaRanking);
     if (!archivo.is_open()) {
