@@ -37,3 +37,11 @@ ProyectoJuego/
 ### 🎨 Créditos de Recursos Visuales y Tipografía
 - **Tipografía Retro Pixel Art (04FONT):** Diseñada por **Yuji Oshimoto** (http://www.04.jp.org/).
   - **Licencia:** Freeware (Uso gratuito no comercial). Se incluye la atribución correspondiente respetando los derechos de autor del creador.
+## Requisitos y Versiones Compatibles
+
+Este proyecto fue desarrollado y probado bajo el siguiente entorno de ejecución:
+* **Python:** `3.14.7` (64-bit)
+* **Librería Gráfica:** `pygame-ce 2.5.8` (SDL `2.32.10`) *(se importa normalmente como `pygame`)*
+
+---
+
