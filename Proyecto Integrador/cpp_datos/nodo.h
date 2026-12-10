@@ -10,7 +10,6 @@
 
 using namespace std;
 
-// 1. Estructura que almacena cada registro del historial.csv
 struct Partida {
     int id_partida;
     string jugador1;
@@ -20,19 +19,16 @@ struct Partida {
     string fecha;
 };
 
-// 2. Nodo de la Lista Enlazada Dinámica de Partidas
 struct NodoPartida {
     Partida datos;
     NodoPartida* siguiente;
 };
 
-// 3. Nodo de la Pila Dinámica (Stack - LIFO) requerida por la rúbrica
 struct NodoPila {
     Partida datos;
     NodoPila* siguiente;
 };
 
-// Estructura contenedora de la Pila Dinámica
 struct PilaPartidas {
     NodoPila* tope = nullptr;
 
@@ -65,7 +61,6 @@ struct PilaPartidas {
     }
 };
 
-// 4. Nodo de la Lista Enlazada Dinámica para la Tabla de Ranking
 struct NodoRanking {
     string nombre_jugador;
     int victorias;
@@ -75,7 +70,6 @@ struct NodoRanking {
     NodoRanking* siguiente;
 };
 
-// Prototipos de Funciones
 NodoPartida* cargarHistorial(string rutaEspecifica = "", string* rutaUsada = nullptr);
 void cargarPilaHistorial(NodoPartida* cabezaPartidas, PilaPartidas& pila);
 NodoRanking* buscarJugador(NodoRanking* cabeza, const string& nombre);
