@@ -105,27 +105,16 @@ def deshacer_jugada(tablero, pila_movimientos, turnos_totales, jugador_actual):
     return jug, ".", False, turnos_totales, False
 
 
-# =====================================================================
-#  COMUNICACION PYTHON <-> C++  (a traves de archivos CSV)
-#
-#   1. Python guarda y cierra historial.csv        (guardar_resultado_csv)
-#   2. Python ejecuta el programa de C++           (ejecutar_cpp, usa subprocess.run)
-#   3. C++ lee historial.csv, ordena y escribe ranking.csv
-#   4. Python lee ranking.csv y lo muestra         (leer_ranking_csv)
-# =====================================================================
-
-# Nombre del programa compilado de C++ (sin .exe). Si el tuyo se llama distinto, agregalo aqui.
 NOMBRES_EJECUTABLE = ["ranking", "main", "programa", "a"]
 
-# Carpetas donde se busca (relativas a este script y a la carpeta desde donde ejecutas Python)
+
 CARPETAS_CPP = ["../cpp_datos", "cpp_datos", "../cpp_datos/build", "../cpp_datos/bin", "."]
 CARPETAS_RANKING = [".", "../python_juego", "python_juego", "../cpp_datos", "cpp_datos"]
 
-TIEMPO_MAXIMO_CPP = 10      # segundos que se espera a C++ antes de rendirse
+TIEMPO_MAXIMO_CPP = 10
 
 
 def rutas_posibles(nombres, carpetas):
-    """Lista de todas las rutas donde podria estar el archivo."""
     rutas = []
     for base in [DIRECTORIO_SCRIPT, os.getcwd()]:
         for carpeta in carpetas:
@@ -144,8 +133,8 @@ def primera_que_existe(rutas):
 def buscar_ejecutable_cpp():
     nombres = []
     for nombre in NOMBRES_EJECUTABLE:
-        nombres.append(nombre + ".exe")     # Windows
-        nombres.append(nombre)              # Linux / Mac
+        nombres.append(nombre + ".exe")
+        nombres.append(nombre)
     nombres.append("a.out")
     return primera_que_existe(rutas_posibles(nombres, CARPETAS_CPP))
 
@@ -155,13 +144,11 @@ def buscar_ranking_csv():
 
 
 def ejecutar_cpp():
-    """Python -> C++: ejecuta el programa compilado. Devuelve (ok, mensaje)."""
     ejecutable = buscar_ejecutable_cpp()
     if ejecutable is None:
         return False, "NO SE ENCONTRO EL PROGRAMA DE C++\nCOMPILALO Y PONLO EN CPP_DATOS"
 
     try:
-        # cwd = carpeta de python: ahi C++ encuentra historial.csv y deja ranking.csv
         resultado = subprocess.run([ejecutable], cwd=DIRECTORIO_SCRIPT,
                                    capture_output=True, timeout=TIEMPO_MAXIMO_CPP)
     except subprocess.TimeoutExpired:
@@ -175,9 +162,6 @@ def ejecutar_cpp():
 
 
 def leer_ranking_csv(ruta):
-    """C++ -> Python: lee ranking.csv.
-    Devuelve (lista, mensaje). Cada elemento de la lista es
-    (posicion, jugador, victorias, partidas, promedio_turnos)."""
     try:
         with open(ruta, mode="r", encoding="utf-8", newline="") as f:
             filas = [fila for fila in csv.reader(f)]
@@ -185,22 +169,20 @@ def leer_ranking_csv(ruta):
         return [], "NO SE PUDO LEER RANKING.CSV"
 
     ranking = []
-    for fila in filas[1:]:                  # filas[0] es la cabecera
+    for fila in filas[1:]:
         if len(fila) < 5:
-            continue                        # linea vacia o incompleta
+            continue
         try:
             ranking.append((int(fila[0]), fila[1], int(fila[2]), int(fila[3]), float(fila[4])))
         except ValueError:
-            continue                        # linea con datos que no son numeros
+            continue
 
-    if len(ranking) == 0:                   # archivo vacio o solo con cabecera
+    if len(ranking) == 0:
         return [], "TODAVIA NO HAY PARTIDAS\nJUEGA UNA PARA VER EL RANKING"
     return ranking, ""
 
 
 def actualizar_ranking():
-    """Hace todo el recorrido Python -> C++ -> ranking.csv -> Python.
-    Devuelve (ranking, mensaje). Si 'mensaje' no esta vacio es porque no hay nada que mostrar."""
     if not os.path.exists(RUTA_HISTORIAL):
         return [], "TODAVIA NO HAY PARTIDAS\nJUEGA UNA PARA VER EL RANKING"
 
